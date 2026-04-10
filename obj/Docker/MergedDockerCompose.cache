@@ -1,0 +1,63 @@
+name: dockercompose4153735140841969278
+services:
+  sqlserver:
+    container_name: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: P9ssw0rd_veryStr0nG!
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 1433
+        published: "1433"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: C:\Dev_Temp\InvoiceTrackerSystem\backup
+        target: /var/opt/mssql/backups
+        bind: {}
+  trackerapi-cont:
+    command:
+      - dotnet
+      - TrackerApi.dll
+      - --urls
+      - http://+:8080
+    container_name: trackerapi-cont
+    depends_on:
+      sqlserver:
+        condition: service_started
+        required: true
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Server=sqlserver;Database=TrackerDb;User Id=sa;Password=P9ssw0rd_veryStr0nG!;TrustServerCertificate=True;
+    image: trackerapi
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "5000"
+        protocol: tcp
+      - mode: ingress
+        target: 8081
+        published: "5001"
+        protocol: tcp
+  trackerapp-cont:
+    container_name: trackerapp-cont
+    depends_on:
+      trackerapi-cont:
+        condition: service_started
+        required: true
+    image: trackerapp
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 80
+        published: "44435"
+        protocol: tcp
+networks:
+  default:
+    name: dockercompose4153735140841969278_default

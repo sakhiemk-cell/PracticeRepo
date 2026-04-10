@@ -1,0 +1,106 @@
+.invoice-title{
+  font-weight: bold;
+  font-size:larger;
+}
+.btitle {
+  font-weight: bold;
+}
+
+
+.filter {
+  color: darkorange;
+  display: none !important;
+}
+.clear-filter{
+    cursor: pointer;
+}
+
+.newItem td {
+  background-color: aquamarine;
+  transition: background-color 0.5s ease-in-out;
+}
+
+li {
+  list-style: none;
+}
+
+.income td {
+  color: green;
+  opacity: 75%;
+}
+
+.expense td {
+  color: red;
+  opacity: 75%;
+}
+
+.card:hover {
+  cursor: pointer;
+}
+
+
+div.PartiallyPaid {
+  background-color: blue;
+  opacity: 60%
+}
+div.UnPaid {
+  background-color: darkorange;
+  opacity: 60%
+}
+div.Paid {
+  background-color: forestgreen;
+  opacity: 60%
+}
+div.OverDue {
+  background-color: red;
+  opacity: 60%
+}
+
+tr.PartiallyPaid td {
+  color: blue;
+}
+
+tr.UnPaid td{
+  color: darkorange;
+}
+
+tr.Paid td {
+  color: forestgreen;
+}
+
+tr.OverDue td {
+   color: red;
+}
+
+
+
+.mat-mdc-cell {
+  color: black;
+}
+.mat-mdc-row:nth-child(even) {
+  background-color: lavender; /* Or any desired color */
+}
+.mat-mdc-row:nth-child(odd) {
+  background-color: #ffffff; /* Or any desired color */
+}
+.mat-mdc-row:hover{
+    cursor: pointer;
+}
+
+
+
+mat-row.PartiallyPaid mat-cell {
+  color: blue;
+}
+
+mat-row.UnPaid mat-cell {
+  color: darkorange;
+}
+
+mat-row.Paid mat-cell {
+  color: forestgreen;
+}
+
+mat-row.OverDue mat-cell {
+  color: red;
+}

@@ -1,0 +1,10 @@
+services:
+  trackerapi-cont:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    command: >
+      dotnet TrackerApi.dll --urls http://+:8080
+    

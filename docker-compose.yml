@@ -1,0 +1,30 @@
+services:
+  sqlserver:
+   image: mcr.microsoft.com/mssql/server:2019-latest
+   container_name: sqlserver
+   environment:
+    SA_PASSWORD: "P9ssw0rd_veryStr0nG!"
+    ACCEPT_EULA: "Y"
+   ports:
+    - "1433:1433"
+   volumes:
+    - ./backup:/var/opt/mssql/backups
+
+  trackerapi-cont:
+    image: trackerapi   
+    container_name: trackerapi-cont
+    depends_on:
+     - sqlserver
+    environment:
+     - ConnectionStrings__Default=Server=sqlserver;Database=TrackerDb;User Id=sa;Password=P9ssw0rd_veryStr0nG!;TrustServerCertificate=True;
+    ports:
+     - "5000:8080"
+     - "5001:8081"
+
+  trackerapp-cont:
+    image: trackerapp   
+    container_name: trackerapp-cont
+    depends_on:
+     - trackerapi-cont
+    ports:
+     - "44435:80"

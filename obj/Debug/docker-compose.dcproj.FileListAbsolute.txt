@@ -1,0 +1,1 @@
+C:\Dev_Temp\InvoiceTrackerSystem\obj\Debug\docker-compose.dcproj.CoreCompileInputs.cache

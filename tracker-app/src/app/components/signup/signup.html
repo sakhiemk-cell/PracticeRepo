@@ -1,0 +1,51 @@
+<div class="row">
+  <div class="col-md-3"></div>
+
+  <div class="card shadow-sm col-md-6 p-0">
+    <div class="card-header bg-lightly py-3">
+      <h3 class="card-title">
+        {{ isLogin ? "Login" : "Register User" }}
+      </h3>
+    </div>
+
+    <div class="card-body p-4">
+      <form [formGroup]="signupForm" (ngSubmit)="submit()" class="py-2">
+        
+        <div *ngIf="hasErrors" class="form-group my-4" style="color:red">
+          {{errorMessage}}
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" class="form-control" formControlName="email" placeholder="user@company.co.za">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" class="form-control" formControlName="password" placeholder="Us3r0n3">
+        </div>
+        <div class="form-group" *ngIf="!isLogin">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" class="form-control" formControlName="confirmPassword" placeholder="Us3r0n3">
+        </div>
+        <div class="row form-group py-4">
+          <button type="submit"
+                  class="btn btn-primary col-md-3">
+            Submit
+          </button>
+          <!-- [disabled]="!signupForm.valid" -->
+          <div class="spinner-border col-md-3 mx-4"
+               *ngIf="isLoading"
+               role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <a class="nav-link px-2 link-secondary col-md-3 "
+             *ngIf="!isLoading"
+             [routerLink]="['/customer-list']">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-3"></div>
+</div>
+

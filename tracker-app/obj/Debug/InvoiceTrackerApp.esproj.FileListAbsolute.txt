@@ -1,0 +1,1 @@
+C:\Dev_Temp\InvoiceTrackerSystem\tracker-app\obj\Debug\InvoiceTrackerApp.esproj.CoreCompileInputs.cache
